@@ -1,0 +1,84 @@
+{
+  "duplicate_ips": [],
+  "mtu_mismatch": [],
+  "missing_switch": [
+    {
+      "issue": "No access switch ports found",
+      "recommendation": "Add switch configurations or access ports for endpoints"
+    }
+  ],
+  "wrong_gateway": [],
+  "vlan_errors": [
+    {
+      "device": "WebServer1",
+      "interface": "eth0",
+      "vlan": 10,
+      "issue": "VLAN not defined on device"
+    },
+    {
+      "device": "WebServer2",
+      "interface": "eth0",
+      "vlan": 10,
+      "issue": "VLAN not defined on device"
+    },
+    {
+      "device": "Database1",
+      "interface": "eth0",
+      "vlan": 20,
+      "issue": "VLAN not defined on device"
+    },
+    {
+      "device": "Database2",
+      "interface": "eth0",
+      "vlan": 20,
+      "issue": "VLAN not defined on device"
+    },
+    {
+      "device": "FileServer1",
+      "interface": "eth0",
+      "vlan": 10,
+      "issue": "VLAN not defined on device"
+    },
+    {
+      "device": "BackupServer",
+      "interface": "eth0",
+      "vlan": 20,
+      "issue": "VLAN not defined on device"
+    },
+    {
+      "device": "Monitoring",
+      "interface": "eth0",
+      "vlan": 10,
+      "issue": "VLAN not defined on device"
+    },
+    {
+      "device": "LogServer",
+      "interface": "eth0",
+      "vlan": 20,
+      "issue": "VLAN not defined on device"
+    }
+  ],
+  "loops": [
+    {
+      "type": "Network loop detected",
+      "devices": [
+        "R1",
+        "R3",
+        "R2",
+        "SW_R1_FastEthernet0_0",
+        "WebServer1",
+        "WebServer2",
+        "SW_R3_FastEthernet0_0",
+        "Database1",
+        "Database2",
+        "FileServer1",
+        "BackupServer",
+        "Monitoring",
+        "LogServer"
+      ],
+      "recommendation": "Review spanning tree configuration or routing design"
+    }
+  ],
+  "protocol_reco": [],
+  "node_aggregation": []
+}

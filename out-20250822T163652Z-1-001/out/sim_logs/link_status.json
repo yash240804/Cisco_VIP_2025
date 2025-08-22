@@ -1,0 +1,5 @@
+{
+  "R1:FastEthernet0/1--R3:FastEthernet1/0": "up",
+  "R1:FastEthernet1/0--R2:FastEthernet0/1": "down",
+  "R2:FastEthernet0/0--R3:FastEthernet1/1": "up"
+}

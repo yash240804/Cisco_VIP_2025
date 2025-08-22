@@ -1,0 +1,11 @@
+1755803128.472 TX {'type': 'HELLO', 'from': 'R3'}
+1755803128.472 RX {'type': 'HELLO', 'from': 'R1'}
+1755803128.472 TX {'type': 'HELLO_REPLY', 'from': 'R3'}
+1755803128.472 INFO OSPF adjacency established with R1
+1755803128.472 RX {'type': 'HELLO', 'from': 'R2'}
+1755803128.472 TX {'type': 'HELLO_REPLY', 'from': 'R3'}
+1755803128.472 INFO OSPF adjacency established with R2
+1755803128.472 RX {'type': 'HELLO_REPLY', 'from': 'R2'}
+1755803128.472 RX {'type': 'HELLO_REPLY', 'from': 'R2'}
+1755803128.472 RX {'type': 'HELLO_REPLY', 'from': 'R1'}
+1755803128.472 RX {'type': 'HELLO_REPLY', 'from': 'R1'}

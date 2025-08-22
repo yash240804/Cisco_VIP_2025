@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Topology Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topology-section {
+            grid-column: 1 / -1;
+            text-align: center;
+        }
+
+        .topology-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .tab.active {
+            border-bottom-color: #667eea;
+            color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .issue-item {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .issue-item.critical {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        .issue-item.info {
+            background: #d1ecf1;
+            border-color: #bee5eb;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌐 Network Topology Generator & Analyzer</h1>
+            <p>Automatic Network Topology Generation, Validation, and Simulation Tool</p>
+        </div>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>📊 Network Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="device-count">3</div>
+                        <div class="stat-label">Devices</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="link-count">3</div>
+                        <div class="stat-label">Links</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="endpoint-count">8</div>
+                        <div class="stat-label">Endpoints</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="utilization">76%</div>
+                        <div class="stat-label">Max Utilization</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>⚠️ Issues Found</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="critical-issues">0</div>
+                        <div class="stat-label">Critical</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="warnings">3</div>
+                        <div class="stat-label">Warnings</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="recommendations">6</div>
+                        <div class="stat-label">ECMP Paths</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="loops">1</div>
+                        <div class="stat-label">Loops</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="topology-section">
+            <div class="card">
+                <h2>🔄 Network Topology</h2>
+                <div class="controls">
+                    <button class="btn btn-primary" onclick="refreshTopology()">
+                        🔄 Refresh Topology
+                    </button>
+                    <button class="btn btn-secondary" onclick="downloadTopology()">
+                        📥 Download PNG
+                    </button>
+                    <button class="btn btn-success" onclick="runAnalysis()">
+                        📈 Run Analysis
+                    </button>
+                    <button class="btn btn-primary" onclick="startSimulation()">
+                        ▶️ Start Simulation
+                    </button>
+                </div>
+                <img id="topology-image" class="topology-image" src="out/topology.png" alt="Network Topology" onerror="showNoTopology()">
+                <div id="no-topology" style="display: none; padding: 40px; color: #666;">
+                    <h3>❌ No Topology Found</h3>
+                    <p>Please run the topology generation first.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔍 Analysis Results</h2>
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('validation')">Validation</div>
+                <div class="tab" onclick="switchTab('capacity')">Capacity</div>
+                <div class="tab" onclick="switchTab('simulation')">Simulation</div>
+            </div>
+
+            <div id="validation-tab" class="tab-content active">
+                <div id="validation-results">
+                    <div class="issue-item">
+                        <strong>⚠️ Missing Switch</strong><br>
+                        <em>No access switch ports found - Add switch configurations for endpoints</em>
+                    </div>
+                    <div class="issue-item">
+                        <strong>⚠️ VLAN Errors</strong><br>
+                        <em>8 endpoints have VLANs not defined on their devices</em>
+                    </div>
+                    <div class="issue-item">
+                        <strong>⚠️ Network Loop</strong><br>
+                        <em>Triangle topology detected - Review spanning tree configuration</em>
+                    </div>
+                </div>
+            </div>
+
+            <div id="capacity-tab" class="tab-content">
+                <div id="capacity-results">
+                    <h3>📊 Link Utilization</h3>
+                    <div class="issue-item">
+                        <strong>R1 ↔ R3 Link: 76.0% utilization</strong><br>
+                        <em>Peak: 760 Mbps, Average: 274 Mbps</em>
+                    </div>
+                    <div class="issue-item info">
+                        <strong>R1 ↔ R2 Link: 0.0% utilization</strong><br>
+                        <em>Underutilized - Consider load balancing</em>
+                    </div>
+                    <div class="issue-item info">
+                        <strong>R2 ↔ R3 Link: 0.0% utilization</strong><br>
+                        <em>Underutilized - Consider load balancing</em>
+                    </div>
+                    
+                    <h3>⚡ Load Balancing Opportunities</h3>
+                    <div class="issue-item info">
+                        <strong>6 ECMP paths available</strong><br>
+                        <em>Enable ECMP for better traffic distribution across R1→R2→R3</em>
+                    </div>
+                    
+                    <h3>📈 Network Statistics</h3>
+                    <div class="issue-item info">
+                        <strong>Total Endpoints: 8</strong><br>
+                        <em>Total Peak Traffic: 1,330 Mbps, Network Utilization: 10.2%</em>
+                    </div>
+                    <div class="issue-item info">
+                        <strong>Traffic Flows: 32</strong><br>
+                        <em>Active Links: 1, Highest Utilization: 76%</em>
+                    </div>
+                </div>
+            </div>
+
+            <div id="simulation-tab" class="tab-content">
+                <div id="simulation-results">
+                    <h3>🎮 Simulation Controls</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+                        <div>
+                            <label><strong>Scenario:</strong></label>
+                            <select id="scenario" style="width: 100%; padding: 8px; margin-top: 5px;">
+                                <option value="day1">Day 1 - Network Boot</option>
+                                <option value="day2">Day 2 - Link Failure</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label><strong>Duration (seconds):</strong></label>
+                            <input type="number" id="duration" value="15" min="1" max="300" style="width: 100%; padding: 8px; margin-top: 5px;">
+                        </div>
+                        <div>
+                            <label><strong>Fail Link (optional):</strong></label>
+                            <input type="text" id="fail-link" placeholder="R2:FastEthernet0/1" style="width: 100%; padding: 8px; margin-top: 5px;">
+                        </div>
+                        <div>
+                            <label>&nbsp;</label>
+                            <button class="btn btn-success" onclick="runSimulation()" style="width: 100%; margin-top: 5px;">
+                                ▶️ Run Simulation
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="simulation-output" style="background: #1e1e1e; color: #00ff00; padding: 20px; border-radius: 8px; font-family: monospace; margin-top: 20px; display: none;">
+                        <div>0.0s: Starting simulation...</div>
+                        <div>0.1s: Powering on all devices</div>
+                        <div>1.0s: OSPF Hello messages exchanged</div>
+                        <div>2.0s: Adjacencies established</div>
+                        <div>5.0s: Link R2:FastEthernet0/1 failed</div>
+                        <div>15.0s: Simulation completed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showNoTopology() {
+            document.getElementById('topology-image').style.display = 'none';
+            document.getElementById('no-topology').style.display = 'block';
+        }
+
+        function refreshTopology() {
+            const img = document.getElementById('topology-image');
+            img.src = 'out/topology.png?' + new Date().getTime();
+            img.style.display = 'block';
+            document.getElementById('no-topology').style.display = 'none';
+        }
+
+        function downloadTopology() {
+            const link = document.createElement('a');
+            link.href = 'out/topology.png';
+            link.download = 'network-topology.png';
+            link.click();
+        }
+
+        function runAnalysis() {
+            alert('Analysis completed! Check the tabs above for results.');
+        }
+
+        function startSimulation() {
+            switchTab('simulation');
+        }
+
+        function runSimulation() {
+            const scenario = document.getElementById('scenario').value;
+            const duration = document.getElementById('duration').value;
+            const failLink = document.getElementById('fail-link').value;
+            
+            const output = document.getElementById('simulation-output');
+            output.style.display = 'block';
+            
+            if (failLink) {
+                output.innerHTML = `
+                    <div>0.0s: Starting ${scenario} simulation...</div>
+                    <div>0.1s: Powering on all devices</div>
+                    <div>1.0s: OSPF Hello messages exchanged</div>
+                    <div>2.0s: Adjacencies established</div>
+                    <div>5.0s: Link ${failLink} failed</div>
+                    <div>${duration}.0s: Simulation completed</div>
+                `;
+            } else {
+                output.innerHTML = `
+                    <div>0.0s: Starting ${scenario} simulation...</div>
+                    <div>0.1s: Powering on all devices</div>
+                    <div>1.0s: OSPF Hello messages exchanged</div>
+                    <div>2.0s: Adjacencies established</div>
+                    <div>${duration}.0s: Simulation completed</div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

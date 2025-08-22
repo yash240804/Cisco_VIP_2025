@@ -1,0 +1,9 @@
+name,ip,vlan,access_device_intf,app,peak_mbps,avg_mbps
+WebServer1,192.168.10.10/24,10,R1:FastEthernet0/0,web,150.0,50.0
+WebServer2,192.168.10.11/24,10,R1:FastEthernet0/0,web,120.0,40.0
+Database1,192.168.20.10/24,20,R3:FastEthernet0/0,database,200.0,80.0
+Database2,192.168.20.11/24,20,R3:FastEthernet0/0,database,180.0,70.0
+FileServer1,192.168.10.12/24,10,R1:FastEthernet0/0,file,300.0,100.0
+BackupServer,192.168.20.12/24,20,R3:FastEthernet0/0,backup,250.0,90.0
+Monitoring,192.168.10.13/24,10,R1:FastEthernet0/0,monitoring,50.0,20.0
+LogServer,192.168.20.13/24,20,R3:FastEthernet0/0,logging,80.0,30.0

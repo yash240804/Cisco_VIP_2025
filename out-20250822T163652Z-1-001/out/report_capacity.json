@@ -1,0 +1,435 @@
+{
+  "links": {
+    "R1:FastEthernet0/1--R3:FastEthernet1/0": {
+      "peak": 759.9999999999998,
+      "avg": 274.2857142857143,
+      "capacity": 1000.0,
+      "utilization": "76.0%",
+      "flows": [
+        {
+          "source": "WebServer1",
+          "destination": "Database1",
+          "traffic_mbps": 21.428571428571427,
+          "path": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "source": "WebServer1",
+          "destination": "Database2",
+          "traffic_mbps": 21.428571428571427,
+          "path": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "source": "WebServer1",
+          "destination": "BackupServer",
+          "traffic_mbps": 21.428571428571427,
+          "path": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "source": "WebServer1",
+          "destination": "LogServer",
+          "traffic_mbps": 21.428571428571427,
+          "path": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "source": "WebServer2",
+          "destination": "Database1",
+          "traffic_mbps": 17.142857142857142,
+          "path": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "source": "WebServer2",
+          "destination": "Database2",
+          "traffic_mbps": 17.142857142857142,
+          "path": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "source": "WebServer2",
+          "destination": "BackupServer",
+          "traffic_mbps": 17.142857142857142,
+          "path": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "source": "WebServer2",
+          "destination": "LogServer",
+          "traffic_mbps": 17.142857142857142,
+          "path": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "source": "Database1",
+          "destination": "WebServer1",
+          "traffic_mbps": 28.571428571428573,
+          "path": [
+            "R3",
+            "R1"
+          ]
+        },
+        {
+          "source": "Database1",
+          "destination": "WebServer2",
+          "traffic_mbps": 28.571428571428573,
+          "path": [
+            "R3",
+            "R1"
+          ]
+        },
+        {
+          "source": "Database1",
+          "destination": "FileServer1",
+          "traffic_mbps": 28.571428571428573,
+          "path": [
+            "R3",
+            "R1"
+          ]
+        },
+        {
+          "source": "Database1",
+          "destination": "Monitoring",
+          "traffic_mbps": 28.571428571428573,
+          "path": [
+            "R3",
+            "R1"
+          ]
+        },
+        {
+          "source": "Database2",
+          "destination": "WebServer1",
+          "traffic_mbps": 25.714285714285715,
+          "path": [
+            "R3",
+            "R1"
+          ]
+        },
+        {
+          "source": "Database2",
+          "destination": "WebServer2",
+          "traffic_mbps": 25.714285714285715,
+          "path": [
+            "R3",
+            "R1"
+          ]
+        },
+        {
+          "source": "Database2",
+          "destination": "FileServer1",
+          "traffic_mbps": 25.714285714285715,
+          "path": [
+            "R3",
+            "R1"
+          ]
+        },
+        {
+          "source": "Database2",
+          "destination": "Monitoring",
+          "traffic_mbps": 25.714285714285715,
+          "path": [
+            "R3",
+            "R1"
+          ]
+        },
+        {
+          "source": "FileServer1",
+          "destination": "Database1",
+          "traffic_mbps": 42.857142857142854,
+          "path": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "source": "FileServer1",
+          "destination": "Database2",
+          "traffic_mbps": 42.857142857142854,
+          "path": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "source": "FileServer1",
+          "destination": "BackupServer",
+          "traffic_mbps": 42.857142857142854,
+          "path": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "source": "FileServer1",
+          "destination": "LogServer",
+          "traffic_mbps": 42.857142857142854,
+          "path": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "source": "BackupServer",
+          "destination": "WebServer1",
+          "traffic_mbps": 35.714285714285715,
+          "path": [
+            "R3",
+            "R1"
+          ]
+        },
+        {
+          "source": "BackupServer",
+          "destination": "WebServer2",
+          "traffic_mbps": 35.714285714285715,
+          "path": [
+            "R3",
+            "R1"
+          ]
+        },
+        {
+          "source": "BackupServer",
+          "destination": "FileServer1",
+          "traffic_mbps": 35.714285714285715,
+          "path": [
+            "R3",
+            "R1"
+          ]
+        },
+        {
+          "source": "BackupServer",
+          "destination": "Monitoring",
+          "traffic_mbps": 35.714285714285715,
+          "path": [
+            "R3",
+            "R1"
+          ]
+        },
+        {
+          "source": "Monitoring",
+          "destination": "Database1",
+          "traffic_mbps": 7.142857142857143,
+          "path": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "source": "Monitoring",
+          "destination": "Database2",
+          "traffic_mbps": 7.142857142857143,
+          "path": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "source": "Monitoring",
+          "destination": "BackupServer",
+          "traffic_mbps": 7.142857142857143,
+          "path": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "source": "Monitoring",
+          "destination": "LogServer",
+          "traffic_mbps": 7.142857142857143,
+          "path": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "source": "LogServer",
+          "destination": "WebServer1",
+          "traffic_mbps": 11.428571428571429,
+          "path": [
+            "R3",
+            "R1"
+          ]
+        },
+        {
+          "source": "LogServer",
+          "destination": "WebServer2",
+          "traffic_mbps": 11.428571428571429,
+          "path": [
+            "R3",
+            "R1"
+          ]
+        },
+        {
+          "source": "LogServer",
+          "destination": "FileServer1",
+          "traffic_mbps": 11.428571428571429,
+          "path": [
+            "R3",
+            "R1"
+          ]
+        },
+        {
+          "source": "LogServer",
+          "destination": "Monitoring",
+          "traffic_mbps": 11.428571428571429,
+          "path": [
+            "R3",
+            "R1"
+          ]
+        }
+      ]
+    },
+    "R1:FastEthernet1/0--R2:FastEthernet0/1": {
+      "peak": 0.0,
+      "avg": 0.0,
+      "capacity": 1000.0,
+      "utilization": "0.0%",
+      "flows": []
+    },
+    "R2:FastEthernet0/0--R3:FastEthernet1/1": {
+      "peak": 0.0,
+      "avg": 0.0,
+      "capacity": 1000.0,
+      "utilization": "0.0%",
+      "flows": []
+    },
+    "R1:FastEthernet0/0--SW_R1_FastEthernet0_0:Gi0/1": {
+      "peak": 0.0,
+      "avg": 0.0,
+      "capacity": 1000.0,
+      "utilization": "0.0%",
+      "flows": []
+    },
+    "SW_R1_FastEthernet0_0:Gi0/2--WebServer1:eth0": {
+      "peak": 0.0,
+      "avg": 0.0,
+      "capacity": 1000.0,
+      "utilization": "0.0%",
+      "flows": []
+    },
+    "SW_R1_FastEthernet0_0:Gi0/3--WebServer2:eth0": {
+      "peak": 0.0,
+      "avg": 0.0,
+      "capacity": 1000.0,
+      "utilization": "0.0%",
+      "flows": []
+    },
+    "R3:FastEthernet0/0--SW_R3_FastEthernet0_0:Gi0/1": {
+      "peak": 0.0,
+      "avg": 0.0,
+      "capacity": 1000.0,
+      "utilization": "0.0%",
+      "flows": []
+    },
+    "SW_R3_FastEthernet0_0:Gi0/2--Database1:eth0": {
+      "peak": 0.0,
+      "avg": 0.0,
+      "capacity": 1000.0,
+      "utilization": "0.0%",
+      "flows": []
+    },
+    "SW_R3_FastEthernet0_0:Gi0/3--Database2:eth0": {
+      "peak": 0.0,
+      "avg": 0.0,
+      "capacity": 1000.0,
+      "utilization": "0.0%",
+      "flows": []
+    },
+    "SW_R1_FastEthernet0_0:Gi0/4--FileServer1:eth0": {
+      "peak": 0.0,
+      "avg": 0.0,
+      "capacity": 1000.0,
+      "utilization": "0.0%",
+      "flows": []
+    },
+    "SW_R3_FastEthernet0_0:Gi0/4--BackupServer:eth0": {
+      "peak": 0.0,
+      "avg": 0.0,
+      "capacity": 1000.0,
+      "utilization": "0.0%",
+      "flows": []
+    },
+    "SW_R1_FastEthernet0_0:Gi0/5--Monitoring:eth0": {
+      "peak": 0.0,
+      "avg": 0.0,
+      "capacity": 1000.0,
+      "utilization": "0.0%",
+      "flows": []
+    },
+    "SW_R3_FastEthernet0_0:Gi0/5--LogServer:eth0": {
+      "peak": 0.0,
+      "avg": 0.0,
+      "capacity": 1000.0,
+      "utilization": "0.0%",
+      "flows": []
+    }
+  },
+  "overloads": [],
+  "load_balancing_recommendations": [],
+  "ecmp_opportunities": [
+    {
+      "device": "R1",
+      "destination": "R3",
+      "available_paths": 2,
+      "recommendation": "Enable ECMP for load distribution"
+    },
+    {
+      "device": "R1",
+      "destination": "R2",
+      "available_paths": 2,
+      "recommendation": "Enable ECMP for load distribution"
+    },
+    {
+      "device": "R3",
+      "destination": "R1",
+      "available_paths": 2,
+      "recommendation": "Enable ECMP for load distribution"
+    },
+    {
+      "device": "R3",
+      "destination": "R2",
+      "available_paths": 2,
+      "recommendation": "Enable ECMP for load distribution"
+    },
+    {
+      "device": "R2",
+      "destination": "R1",
+      "available_paths": 2,
+      "recommendation": "Enable ECMP for load distribution"
+    },
+    {
+      "device": "R2",
+      "destination": "R3",
+      "available_paths": 2,
+      "recommendation": "Enable ECMP for load distribution"
+    }
+  ],
+  "endpoint_analysis": {
+    "total_endpoints": 8,
+    "total_traffic_peak": 1330.0,
+    "total_traffic_avg": 480.0,
+    "network_utilization": "10.2%"
+  },
+  "traffic_flow_summary": {
+    "total_flows": 32,
+    "active_links": 1,
+    "highest_utilization": 75.99999999999997
+  }
+}
